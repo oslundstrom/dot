@@ -33,7 +33,7 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 # Record only the clipboard, not the primary selection (Firefox autofill sets it on each keystroke)
 exec --no-startup-id env CM_SELECTIONS=clipboard clipmenud
 
-exec --no-startup-id feh --bg-scale ~/git/me/wallpaper.jpg
+exec --no-startup-id feh --bg-scale ~/git/dot/wallpaper.jpg
 
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status

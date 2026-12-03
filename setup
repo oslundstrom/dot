@@ -2,17 +2,7 @@
 
 set -e
 
-
 dir="$( dirname -- "$( readlink -f -- "$0"; )"; )"
-
-for f in $(find $dir/dot -type f -not -name "\.*"); do
-  f_dir="$(dirname $f)"
-  link="$HOME/.${f#*dot/}"
-  link_dir="$HOME/.${f_dir#*dot/}"
-  mkdir -p $link_dir
-  [[ -L $link ]] || echo "Creating link $link from $f" >&2
-  ln -s -f $f $link
-done
 
 # OS Specific
 
@@ -21,9 +11,22 @@ if [ -f /etc/os-release ]; then
 fi
 
 if [[ $ID == nixos ]]; then
+  # Dotfiles are linked by home-manager (nixos/home.nix).
   # Host name selects nixos/hosts/<host>; override with HOST=<host> ./setup
   sudo nixos-rebuild switch --flake "$dir#${HOST:-$(hostname)}"
-elif type brew; then
+  exit 0
+fi
+
+# Link dotfiles (non-NixOS)
+for f in $(find $dir/dot -type f -not -name "\.*"); do
+  link="$HOME/.${f#$dir/dot/}"
+  link_dir="$(dirname "$link")"
+  mkdir -p $link_dir
+  [[ -L $link ]] || echo "Creating link $link from $f" >&2
+  ln -s -f $f $link
+done
+
+if type brew; then
   brew install -q obsidian \
 	spotify \
 	cursor \

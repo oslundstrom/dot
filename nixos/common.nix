@@ -215,6 +215,8 @@
   };
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
+  # Move pre-existing files (e.g. default ~/.bashrc) aside instead of failing
+  home-manager.backupFileExtension = "hm-backup";
   home-manager.users.oskar = { pkgs, ... }: {
     imports = [ ./home.nix ]; # Ensure this file exists or adapt to your setup
 
