@@ -10,7 +10,6 @@ in
 {
   # Dotfiles in ~
   home.file = {
-    ".Xmodmap".source = link "Xmodmap";
     ".bashrc".source = link "bashrc";
     ".gitconfig".source = link "gitconfig";
     ".screenrc".source = link "screenrc";
@@ -49,13 +48,5 @@ in
       };
     };
   };
-
-
-  # Manage key remappings globally
-  # services.xserver = {
-    # enable = true;
-    # layout = "us";
-    # xkbOptions = "ctrl:nocaps";  # Caps Lock as Control
-  # };
 }
 

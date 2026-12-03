@@ -97,12 +97,6 @@
     LC_TIME = "sv_SE.UTF-8";
   };
 
-  # Configure keymap in X11
-  #services.xserver = {
-    #layout = "us";
-    #xkbVariant = "";
-  #};
-
   services.resolved.enable = true;
   services.netbird.enable = true;
 
@@ -296,7 +290,6 @@ programs.steam = {
     inotify-tools
     bash-completion
     xauth
-    xmodmap
     pandoc
     texliveConTeXt
     pkg-config

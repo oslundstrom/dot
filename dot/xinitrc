@@ -11,9 +11,4 @@ else
   #xrdb ~/.Xresources 
 fi
 feh --bg-scale ~/git/dot/wallpaper/andromeda.jpg
-if setxkbmap -query | grep -q se; then
-  setxkbmap us
-fi
-xmodmap ~/.Xmodmap
-setxkbmap -option caps:ctrl_modifier
 
