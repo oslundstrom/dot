@@ -10,7 +10,7 @@ else
   xrdb <( echo "Xft.dpi: 277" )
   #xrdb ~/.Xresources 
 fi
-feh --bg-scale ~/git/dot/wallpaper/wallpaper.jpg
+feh --bg-scale ~/git/dot/wallpaper/andromeda.jpg
 if setxkbmap -query | grep -q se; then
   setxkbmap us
 fi
