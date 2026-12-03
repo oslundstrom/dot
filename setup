@@ -21,9 +21,8 @@ if [ -f /etc/os-release ]; then
 fi
 
 if [[ $ID == nixos ]]; then
-  sudo cp $dir/nixos/home.nix $dir/nixos/configuration.nix /etc/nixos/
-  sudo nix-channel --update
-  sudo nixos-rebuild switch --upgrade
+  # Host name selects nixos/hosts/<host>; override with HOST=<host> ./setup
+  sudo nixos-rebuild switch --flake "path:$dir#${HOST:-$(hostname)}"
 elif type brew; then
   brew install -q obsidian \
 	spotify \
