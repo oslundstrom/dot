@@ -1,0 +1,21 @@
+source $VIMRUNTIME/vimrc_example.vim
+
+let g:codeium_no_map_tab = 1
+
+let g:claude_api_key = $ANTHROPIC_API_KEY
+
+let mapleader = " "
+
+set tabstop=4                         " Redefine tab as four spaces
+set softtabstop=4                     " Number of spaces in tab when editing
+set shiftwidth=4                      " To change the number of space characters inserted for indentation
+set autoindent                        " Auto indent
+set smartindent                       " Does the right thing (mostly) in programs
+filetype indent plugin on             " Enables filetype detection, add after all plugins if using Vundle
+
+" Remember last position when reopening files
+if has("autocmd")
+  au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif
+endif
+
+syntax on

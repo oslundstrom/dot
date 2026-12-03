@@ -1,0 +1,46 @@
+# Default colors
+[colors.primary]
+background = '#101227'        # Very dark blue for background
+foreground = '#F2AD94'        # Soft peach for foreground
+
+dim_foreground    = '#D9857E'  # Muted peach for dim foreground
+bright_foreground = '#FFE3D7'  # Light peach for bright foreground
+
+# Cursor colors
+[colors.cursor]
+text   = '#101227'            # Dark blue for cursor text
+cursor = '#F2AD94'            # Soft peach for the cursor
+
+# Normal colors
+[colors.normal]
+black   = '#202248'           # Darker blue for black
+red     = '#AF380D'           # Reddish-brown for red
+green   = '#47CA8E'           # Bright green for green
+yellow  = '#D8A744'           # Warm golden-yellow for yellow
+blue    = '#69CBEB'           # Bright blue for blue
+magenta = '#46101D'           # Dark maroon for magenta
+cyan    = '#86D3CE'           # Light cyan for cyan
+white   = '#FFE3D7'           # Light peach for white
+
+# Bright colors
+[colors.bright]
+black   = '#2B2B45'           # Slate blue for bright black
+red     = '#DB683B'           # Orange-brown for bright red
+green   = '#56E0A2'           # Light mint green for bright green
+yellow  = '#FFD77A'           # Soft golden-yellow for bright yellow
+blue    = '#75E3F4'           # Light sky blue for bright blue
+magenta = '#C94C71'           # Rosy pink for bright magenta
+cyan    = '#4EF1DE'           # Bright turquoise for bright cyan
+white   = '#F2E1D0'           # Creamy white for bright white
+
+# Dim colors
+[colors.dim]
+black   = '#0C0C17'           # Almost black for dim black
+red     = '#74300B'           # Dark reddish-brown for dim red
+green   = '#396F5C'           # Dark teal green for dim green
+yellow  = '#8B6C2A'           # Muted golden-brown for dim yellow
+blue    = '#4C8699'           # Muted teal blue for dim blue
+magenta = '#5A0E1A'           # Deep maroon for dim magenta
+cyan    = '#2B7974'           # Dark cyan for dim cyan
+white   = '#D0B6A9'           # Muted beige for dim white
+

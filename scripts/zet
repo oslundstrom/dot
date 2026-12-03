@@ -1,0 +1,29 @@
+#!/bin/bash
+
+create_new_zet() {
+    isosec=$(date +%y%m%d%H%M%S)
+    path=${NOTESDIR}/${isosec}
+    mkdir "$path"
+    echo "$path/README.md"
+}
+
+search_zets() {
+   if [ -z "$1" ]; then
+        find "$NOTESDIR" -name "README.md"
+    else
+        find "$NOTESDIR" -name "README.md" -print0 | xargs -0 grep -rli "$@"
+    fi
+}
+
+
+# Check if directory for notes exist
+[ -n "$NOTESDIR" ] || exit 1
+
+# Check if search command is called
+[ "$1" = search ] && { is_search=1; shift; }
+
+if [ $is_search -eq 1 ]; then
+    search_zets "$@"
+else
+    create_new_zet
+fi

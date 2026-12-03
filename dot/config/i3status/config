@@ -1,0 +1,106 @@
+# i3status configuration file.
+# see "man i3status" for documentation.
+
+# It is important that this file is edited as UTF-8.
+# The following line should contain a sharp s:
+# ß
+# If the above line is not correctly displayed, fix your editor first!
+#
+# #101227 #202248 #AF380D #F2AD94 #D9857E
+# #47ca8e #FFE3D7 #69CBEB #DB683B
+
+general {
+        output_format = "i3bar"
+        colors = false
+        interval = 5
+        color_good = "#47ca8e"
+        color_degraded = "#69CBEB"
+        color_bad = "#AF380D"
+        markup = "pango"
+}
+
+order += "cpu_usage"
+order += "cpu_temperature 0"
+order += "memory"
+order += "disk /"
+order += "wireless _first_"
+order += "volume master"
+order += "battery 1"
+order += "tztime local"
+
+cpu_usage {
+        format = "<span color='#F2AD94' size='large'></span> <span bgcolor='#F2AD94' foreground='black'> %usage </span>"
+}
+
+cpu_temperature 0 {
+        format = "<span color='#DB683B' size='large'>󱠇</span> <span bgcolor='#DB683B' foreground='black'> %degrees°C </span>"
+        max_threshold = 50
+}
+
+memory {
+        format = "<span color='#FFE3D7' size='large'></span> <span bgcolor='#FFE3D7' foreground='black'> %percentage_used </span>"
+        threshold_degraded = "10%"
+        format_degraded = "MEMORY: %free"
+}
+
+disk "/" {
+        format = "<span color='#D9857E' size='large'></span> <span bgcolor='#D9857E' foreground='black'> %percentage_used </span>"
+        prefix_type = custom
+}
+
+# WIFI_ICON is replaced by ~/.config/i3/status.sh with a signal-strength icon.
+wireless _first_ {
+        format_up = "<span color='#47ca8e' size='large'>WIFI_ICON</span> <span bgcolor='#47ca8e' foreground='black'> %quality %essid </span>"
+        format_down = "<span color='#F2AD94' size='large'>󰤭</span>"
+}
+
+volume master {
+        format = "<span color='#AF380D' size='large'></span> <span bgcolor='#AF380D' foreground='black'> %volume </span>"
+        format_muted = "<span color='#F2AD94' size='large'>󰝟</span>"
+        device = "default"
+        mixer = "Master"
+        mixer_idx = 0
+}
+
+battery 1 {
+        format = "<span color='#69CBEB' size='large'>%status</span> <span bgcolor='#69CBEB' foreground='black'> %percentage %remaining </span>"
+        format_down = ""
+        status_chr = "󰂄"
+        status_bat = "󰁹"
+        status_unk = "󰂑"
+        status_full = "󰚥"
+        path = "/sys/class/power_supply/BAT0/uevent"
+        low_threshold = 10
+        last_full_capacity = true
+        integer_battery_capacity = true
+}
+
+tztime local {
+        format = "<span color='#FFE3D7' size='large'></span> <span bgcolor='#FFE3D7' foreground='black'> %a %d-%m %I:%M %p </span>"
+}
+
+disk "/home" {
+        format = "  %avail "
+        prefix_type = custom
+}
+
+run_watch DHCP {
+        pidfile = "/var/run/dhclient*.pid"
+}
+
+run_watch VPN {
+        pidfile = "/var/run/vpnc/pid"
+}
+
+#ethernet eno16777736 {
+        # if you use %speed, i3status requires root privileges
+        #format_up = " %ip "
+        #format_down = "  "
+#}
+
+load {
+        format = "  %1min "
+        max_threshold = 5
+}
+
+

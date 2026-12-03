@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+
+set -e
+
+
+dir="$( dirname -- "$( readlink -f -- "$0"; )"; )"
+
+for f in $(find $dir/dot -type f -not -name "\.*"); do
+  f_dir="$(dirname $f)"
+  link="$HOME/.${f#*dot/}"
+  link_dir="$HOME/.${f_dir#*dot/}"
+  mkdir -p $link_dir
+  [[ -L $link ]] || echo "Creating link $link from $f" >&2
+  ln -s -f $f $link
+done
+
+# OS Specific
+
+if [ -f /etc/os-release ]; then
+  source /etc/os-release # Gives access to ID env var
+fi
+
+if [[ $ID == nixos ]]; then
+  sudo cp $dir/nixos/home.nix $dir/nixos/configuration.nix /etc/nixos/
+  sudo nix-channel --update
+  sudo nixos-rebuild switch --upgrade
+elif type brew; then
+  brew install -q obsidian \
+	spotify \
+	cursor \
+	zed \
+	neovim \
+	uv \
+	tiger-vnc \
+	kicad \
+	hledger \
+	raspberry-pi-imager \
+	sanesidebuttons \
+	podman \
+	ansible \
+	ansible-lint \
+	bitwarden-cli \
+
+  brew list | grep -q netbird-ui || brew install --cask netbirdio/tap/netbird-ui
+  netbird status | grep -q NeedsLogin && netbird up
+else
+  if type apt; then
+    install_pkg="sudo apt install"
+  elif type dnf; then
+    install_pkg="sudo dnf install"
+  fi
+
+  [[ -n $install_pkg ]] && $install_pkg vim screen
+  $install_pkg xmonad nvim polybar
+fi
+
+# nvim --headless -c 'autocmd User PackerComplete quitall' -c 'PackerSync'
+
+exit 0
+
