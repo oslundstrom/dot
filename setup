@@ -22,7 +22,7 @@ fi
 
 if [[ $ID == nixos ]]; then
   # Host name selects nixos/hosts/<host>; override with HOST=<host> ./setup
-  sudo nixos-rebuild switch --flake "path:$dir#${HOST:-$(hostname)}"
+  sudo nixos-rebuild switch --flake "$dir#${HOST:-$(hostname)}"
 elif type brew; then
   brew install -q obsidian \
 	spotify \
