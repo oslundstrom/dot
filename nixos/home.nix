@@ -1,10 +1,6 @@
 { config, pkgs, lib, options, ... }:
 
 with lib;
-with lib.campground;
-let
-  cfg = config.campground.apps.firefox;
-in
 {
   # Firefox configuration in Home Manager
   programs.firefox = {
@@ -28,12 +24,6 @@ in
     };
   };
 
-  # Hyprland configuration
-  #xdg.configFile."hypr/hyprland.conf".text = ''
-    #input "type:keyboard" {
-      #xkb_options "ctrl:nocaps"
-    #}
-  #'';
 
   # Manage key remappings globally
   # services.xserver = {

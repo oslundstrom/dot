@@ -29,7 +29,6 @@ elif type brew; then
 	spotify \
 	cursor \
 	zed \
-	neovim \
 	uv \
 	tiger-vnc \
 	kicad \
@@ -51,10 +50,8 @@ else
   fi
 
   [[ -n $install_pkg ]] && $install_pkg vim screen
-  $install_pkg xmonad nvim polybar
 fi
 
-# nvim --headless -c 'autocmd User PackerComplete quitall' -c 'PackerSync'
 
 exit 0
 

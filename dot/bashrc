@@ -19,7 +19,7 @@ RESTORE="\[\033[0m\]"
 export XDG_CONFIG_HOME=~/.config
 export NOTES=~/git/notes
 export UID
-export EDITOR=nvim
+export EDITOR=vim
 
 error() {
   printf "[ERROR: bashrc] $*\n"
@@ -126,7 +126,6 @@ PS1="$PS1\n $PSCOLOR0\A $PSCOLOR1\$ $RESTORE"
 export PS1
 
 alias ls='ls --color=auto'
-type nvim &>/dev/null && alias vim='nvim'
 
 set -o vi
 

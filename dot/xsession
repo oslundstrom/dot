@@ -16,5 +16,4 @@ if setxkbmap -query | grep -q se; then
 fi
 xmodmap ~/.Xmodmap
 setxkbmap -option caps:ctrl_modifier
-#[[ $1 == rerun ]] || exec xmonad
 

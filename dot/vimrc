@@ -2,8 +2,6 @@ source $VIMRUNTIME/vimrc_example.vim
 
 let g:codeium_no_map_tab = 1
 
-let g:claude_api_key = $ANTHROPIC_API_KEY
-
 let mapleader = " "
 
 set tabstop=4                         " Redefine tab as four spaces

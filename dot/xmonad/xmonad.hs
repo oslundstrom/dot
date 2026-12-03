@@ -1,1 +1,0 @@
-/home/oskar/git/me/dot/xmonad/xmonad.hs

@@ -278,7 +278,6 @@ programs.steam = {
     argocd
     kubectl
     qemu
-    neovim
     xclip
     clipmenu
     obsidian
@@ -286,7 +285,6 @@ programs.steam = {
     firefox
     dunst
     mpd
-    alacritty
     wezterm
     bitwarden-desktop
 
