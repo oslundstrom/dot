@@ -20,6 +20,7 @@
     };
 
   boot.initrd.luks.devices."luks-d7888d39-4555-4152-a94b-3a300b58ff40".device = "/dev/disk/by-uuid/d7888d39-4555-4152-a94b-3a300b58ff40";
+  boot.initrd.luks.devices."luks-a3312da9-f848-41ae-89ff-802e5aa3b2f6".device = "/dev/disk/by-uuid/a3312da9-f848-41ae-89ff-802e5aa3b2f6";
 
   fileSystems."/boot" =
     { device = "/dev/disk/by-uuid/295E-805A";

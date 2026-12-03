@@ -59,7 +59,6 @@
   services.fwupd.enable = true;
 
   #boot.kernelModules = ["uinput"]
-  boot.initrd.luks.devices."luks-a3312da9-f848-41ae-89ff-802e5aa3b2f6".device = "/dev/disk/by-uuid/a3312da9-f848-41ae-89ff-802e5aa3b2f6";
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
