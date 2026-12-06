@@ -113,8 +113,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    jack.enable = true;
   };
 
   services.udev.packages = [ pkgs.brightnessctl ];
@@ -260,6 +258,7 @@ programs.steam = {
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
+    pipewire.jack # pw-jack: run JACK apps on PipeWire (pw-jack <app>)
     rpi-imager
     talosctl
     argocd
