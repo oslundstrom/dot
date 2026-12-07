@@ -11,9 +11,13 @@ if [ -f /etc/os-release ]; then
 fi
 
 if [[ $ID == nixos ]]; then
-  # Dotfiles are linked by home-manager (nixos/home.nix).
+  # Dotfiles are linked by home-manager (nixos/home.nix) to ~/git/dot
+  [[ $dir == "$HOME/git/dot" ]] || echo "Warning: repo is at $dir; dotfile links expect $HOME/git/dot" >&2
   # Host name selects nixos/hosts/<host>; override with HOST=<host> ./setup
-  sudo nixos-rebuild switch --flake "$dir#${HOST:-$(hostname)}"
+  host="${HOST:-$(hostname)}"
+  [[ -d $dir/nixos/hosts/$host ]] || { echo "No host config: nixos/hosts/$host (set HOST=<host>)" >&2; exit 1; }
+  # Flakes may not be enabled yet on a fresh system
+  sudo nixos-rebuild switch --option experimental-features 'nix-command flakes' --flake "$dir#$host"
   exit 0
 fi
 
@@ -40,7 +44,7 @@ if type brew; then
 	podman \
 	ansible \
 	ansible-lint \
-	bitwarden-cli \
+	bitwarden-cli
 
   brew list | grep -q netbird-ui || brew install --cask netbirdio/tap/netbird-ui
   netbird status | grep -q NeedsLogin && netbird up
@@ -53,7 +57,6 @@ else
 
   [[ -n $install_pkg ]] && $install_pkg vim screen
 fi
-
 
 exit 0
 
