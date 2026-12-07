@@ -9,7 +9,7 @@ local config = wezterm.config_builder()
 config.default_prog = { "/run/current-system/sw/bin/fish" }
 
 -- For example, changing the color scheme:
-config.color_scheme = 'GruvboxLight'
+config.color_scheme = 'GruvboxDark'
 
 -- Font size per host (hostname as in nixos/hosts/<host>)
 local font_sizes = {

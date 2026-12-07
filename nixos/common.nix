@@ -180,6 +180,13 @@
   services.gnome.gnome-keyring.enable = true;
   #.gnome.gvfs.enable = true;
   programs.dconf.enable = true;
+
+  # Desktop portal: lets apps read the dark-mode preference outside GNOME
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.common.default = "gtk";
+  };
   programs.thunar.enable = true;
 
   # fonts
@@ -223,22 +230,32 @@
       size = 16;
     };
     
-    gtk.gtk4 = {
+    # Dark mode: GTK 2/3/4 theme, libadwaita/portal preference, Qt follows
+    gtk = {
       enable = true;
       theme = {
         package = pkgs.flat-remix-gtk;
         name = "Flat-Remix-GTK-Grey-Darkest";
       };
-    
       iconTheme = {
         package = pkgs.adwaita-icon-theme;
         name = "Adwaita";
       };
-    
       font = {
         name = "Sans";
         size = 11;
       };
+      gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+      gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
+    };
+
+    # Read by libadwaita, Firefox, Chromium/Brave and Electron (via portal)
+    dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+
+    qt = {
+      enable = true;
+      platformTheme.name = "adwaita";
+      style.name = "adwaita-dark";
     };
 
     home.stateVersion = "26.05";

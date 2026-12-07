@@ -4,6 +4,8 @@ let g:codeium_no_map_tab = 1
 
 let mapleader = " "
 
+set background=dark
+
 set tabstop=4                         " Redefine tab as four spaces
 set softtabstop=4                     " Number of spaces in tab when editing
 set shiftwidth=4                      " To change the number of space characters inserted for indentation
