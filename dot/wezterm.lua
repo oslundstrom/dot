@@ -14,7 +14,7 @@ config.color_scheme = 'GruvboxLight'
 -- Font size per host (hostname as in nixos/hosts/<host>)
 local font_sizes = {
   xps9350      = { font = 24, frame = 27 },
-  latitude5450 = { font = 13, frame = 14 },
+  latitude5450 = { font = 16, frame = 17 },
 }
 local sizes = font_sizes[wezterm.hostname()] or { font = 12, frame = 12 }
 config.font_size = sizes.font
