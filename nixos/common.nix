@@ -133,8 +133,10 @@
   # Configure WM
   services = {
     xserver = {
-      xkb.layout = "us";
+      # Layouts: US and Swedish; Alt+Shift switches between them
+      xkb.layout = "us,se";
       xkb.variant = "";
+      xkb.options = "grp:alt_shift_toggle";
       enable = true;
       desktopManager = {
         xterm.enable = false;
