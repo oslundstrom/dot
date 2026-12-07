@@ -2,6 +2,17 @@
 # Wraps i3status:
 #   1. Replaces WIFI_ICON with an icon matching the wifi signal strength.
 #   2. Inserts screen brightness before the volume block.
+#   3. Inserts the keyboard layout (xkb-switch) before the clock.
+
+# Refresh the bar immediately when the keyboard layout changes
+if command -v xkb-switch >/dev/null; then
+  parent=$$
+  xkb-switch -W | while read -r _; do
+    kill -0 "$parent" 2>/dev/null || break
+    pkill -USR1 -x i3status
+  done &
+fi
+
 i3status | (
   read -r line && echo "$line"   # {"version":1}
   read -r line && echo "$line"   # [
@@ -23,6 +34,13 @@ i3status | (
         *'{"name":"volume"'*) line="${line%%\{\"name\":\"volume\"*}${blk},{\"name\":\"volume\"${line#*\{\"name\":\"volume\"}" ;;
         ,*) line=",[${blk},${line#,\[}" ;;
         *)  line="[${blk},${line#\[}" ;;
+      esac
+    fi
+    kb=$(xkb-switch -p 2>/dev/null)
+    if [ -n "$kb" ]; then
+      blk="{\"name\":\"layout\",\"markup\":\"pango\",\"full_text\":\"<span color='#F2AD94' size='large'></span> <span bgcolor='#F2AD94' foreground='black'> $kb </span>\"}"
+      case "$line" in
+        *'{"name":"tztime"'*) line="${line%%\{\"name\":\"tztime\"*}${blk},{\"name\":\"tztime\"${line#*\{\"name\":\"tztime\"}" ;;
       esac
     fi
     echo "$line"

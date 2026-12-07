@@ -364,6 +364,7 @@ programs.steam = {
     xrandr
     feh
     setxkbmap
+    xkb-switch # keyboard layout indicator in the i3 bar
     libnotify
   ];
 
