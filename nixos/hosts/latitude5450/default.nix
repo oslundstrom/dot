@@ -6,6 +6,9 @@
 {
   imports = [ ./hardware.nix ];
 
+  # Display: 14" 1920x1080 panel: 150% scaling
+  services.xserver.dpi = 144;
+
   networking.hostName = "latitude5450";
 
   # Encrypted swap: a file on the LUKS root (size in MiB)

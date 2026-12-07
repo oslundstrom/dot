@@ -4,6 +4,9 @@
 {
   imports = [ ./hardware.nix ];
 
+  # Display: 13.3" 3200x1800 panel
+  services.xserver.dpi = 277;
+
   networking.hostName = "xps9350";
 
   # Sound: prefer HDA Intel, disable PC speaker

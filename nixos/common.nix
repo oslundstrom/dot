@@ -133,7 +133,6 @@
   # Configure WM
   services = {
     xserver = {
-      dpi = 277;
       xkb.layout = "us";
       xkb.variant = "";
       enable = true;
