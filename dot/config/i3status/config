@@ -76,7 +76,7 @@ battery 1 {
 }
 
 tztime local {
-        format = "<span color='#FFE3D7' size='large'></span> <span bgcolor='#FFE3D7' foreground='black'> %a %d-%m %I:%M %p </span>"
+        format = "<span color='#FFE3D7' size='large'></span> <span bgcolor='#FFE3D7' foreground='black'> %a %d-%m %H:%M </span>"
 }
 
 disk "/home" {
