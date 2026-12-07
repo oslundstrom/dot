@@ -218,7 +218,7 @@ bar {
         status_command ~/.config/i3/status.sh
 	separator_symbol " "
   	workspace_min_width 10
-        font pango:monospace, Symbols Nerd Font 9
+        font pango:monospace, Symbols Nerd Font 11
   	padding 5px 0 0 0
 		colors {
 			background #202248
