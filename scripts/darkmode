@@ -1,0 +1,48 @@
+# darkmode: switch between dark and light theme at runtime.
+# Usage: darkmode [toggle|dark|light|status|init]
+#   toggle      switch mode (default)
+#   dark|light  set mode
+#   status      print current mode: dark or light
+#   init        apply the current mode and start xsettingsd (run at login)
+# Theme names come from the Nix wrapper: DARK_GTK, LIGHT_GTK, ICON_THEME.
+
+key=/org/gnome/desktop/interface/color-scheme
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/darkmode"
+conf="$state_dir/xsettingsd.conf"
+
+current() {
+  case "$(dconf read "$key")" in
+    *light*) echo light ;;
+    *) echo dark ;; # unset defaults to dark
+  esac
+}
+
+apply() {
+  local mode=$1 theme=$DARK_GTK
+  [[ $mode == light ]] && theme=$LIGHT_GTK
+  # Portal-aware apps (Firefox, Brave, Electron, libadwaita, WezTerm)
+  dconf write "$key" "'prefer-$mode'"
+  dconf write /org/gnome/desktop/interface/gtk-theme "'$theme'"
+  # Running GTK 3/4 apps, via XSETTINGS
+  mkdir -p "$state_dir"
+  printf 'Net/ThemeName "%s"\nNet/IconThemeName "%s"\n' "$theme" "$ICON_THEME" >"$conf"
+  pkill -HUP -x xsettingsd || true
+  # Refresh the i3 bar indicator
+  pkill -USR1 -x i3status || true
+}
+
+case "${1:-toggle}" in
+  toggle) if [[ $(current) == dark ]]; then apply light; else apply dark; fi ;;
+  dark | light) apply "$1" ;;
+  status) current ;;
+  init)
+    apply "$(current)"
+    pkill -x xsettingsd || true
+    xsettingsd -c "$conf" >/dev/null 2>&1 &
+    disown
+    ;;
+  *)
+    echo "Usage: darkmode [toggle|dark|light|status|init]" >&2
+    exit 1
+    ;;
+esac

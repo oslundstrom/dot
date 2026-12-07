@@ -230,7 +230,8 @@
       size = 16;
     };
     
-    # Dark mode: GTK 2/3/4 theme, libadwaita/portal preference, Qt follows
+    # Dark mode by default; `darkmode` (scripts/darkmode) switches live.
+    # GTK theme here is the baseline; xsettingsd overrides it at runtime.
     gtk = {
       enable = true;
       theme = {
@@ -245,12 +246,25 @@
         name = "Sans";
         size = 11;
       };
-      gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
-      gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
     };
 
-    # Read by libadwaita, Firefox, Chromium/Brave and Electron (via portal)
-    dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+    # Scripts: darkmode toggle and i3 key binding list
+    home.packages = [
+      (pkgs.writeShellApplication {
+        name = "darkmode";
+        runtimeInputs = with pkgs; [ dconf procps xsettingsd ];
+        text = ''
+          DARK_GTK="Flat-Remix-GTK-Grey-Darkest"
+          LIGHT_GTK="Flat-Remix-GTK-Grey-Light"
+          ICON_THEME="Adwaita"
+        '' + builtins.readFile ../scripts/darkmode;
+      })
+      (pkgs.writeShellApplication {
+        name = "i3-keys";
+        runtimeInputs = with pkgs; [ gawk gnugrep gnused rofi ];
+        text = builtins.readFile ../scripts/i3-keys;
+      })
+    ];
 
     qt = {
       enable = true;

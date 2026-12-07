@@ -2,7 +2,8 @@
 # Wraps i3status:
 #   1. Replaces WIFI_ICON with an icon matching the wifi signal strength.
 #   2. Inserts screen brightness before the volume block.
-#   3. Inserts the keyboard layout (xkb-switch) before the clock.
+#   3. Inserts dark/light mode (darkmode) and keyboard layout (xkb-switch)
+#      before the clock.
 
 # Refresh the bar immediately when the keyboard layout changes
 if command -v xkb-switch >/dev/null; then
@@ -34,6 +35,14 @@ i3status | (
         *'{"name":"volume"'*) line="${line%%\{\"name\":\"volume\"*}${blk},{\"name\":\"volume\"${line#*\{\"name\":\"volume\"}" ;;
         ,*) line=",[${blk},${line#,\[}" ;;
         *)  line="[${blk},${line#\[}" ;;
+      esac
+    fi
+    mode=$(darkmode status 2>/dev/null)
+    if [ -n "$mode" ]; then
+      if [ "$mode" = light ]; then icon='󰖙'; else icon='󰖔'; fi
+      blk="{\"name\":\"theme\",\"markup\":\"pango\",\"full_text\":\"<span color='#D9857E' size='large'>$icon</span> <span bgcolor='#D9857E' foreground='black'> $mode </span>\"}"
+      case "$line" in
+        *'{"name":"tztime"'*) line="${line%%\{\"name\":\"tztime\"*}${blk},{\"name\":\"tztime\"${line#*\{\"name\":\"tztime\"}" ;;
       esac
     fi
     kb=$(xkb-switch -p 2>/dev/null)

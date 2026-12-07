@@ -4,7 +4,12 @@ let g:codeium_no_map_tab = 1
 
 let mapleader = " "
 
-set background=dark
+" Follow system dark/light mode (`darkmode`), read at startup
+if executable('darkmode') && trim(system('darkmode status')) ==# 'light'
+  set background=light
+else
+  set background=dark
+endif
 
 set tabstop=4                         " Redefine tab as four spaces
 set softtabstop=4                     " Number of spaces in tab when editing

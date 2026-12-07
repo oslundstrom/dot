@@ -1,0 +1,12 @@
+# i3-keys: list i3 key bindings in rofi.
+config="${XDG_CONFIG_HOME:-$HOME/.config}/i3/config"
+mod=$(awk '$1 == "set" && $2 == "$mod" { print $3; exit }' "$config")
+
+{
+  grep -E '^[[:space:]]*bindsym' "$config" |
+    sed -E 's/^[[:space:]]*bindsym[[:space:]]+//; s/--[a-z-]+[[:space:]]+//g' |
+    sed -e "s/[\$]mod/Super/g" -e "s/${mod:-Mod4}/Super/g" |
+    awk '{ key = $1; $1 = ""; sub(/^ /, ""); sub(/^exec (--no-startup-id )?/, ""); printf "%-30s %s\n", key, $0 }'
+  # Bindings defined outside i3
+  printf '%-30s %s\n' "Alt+space" "switch keyboard layout (us/se)"
+} | rofi -dpi 0 -dmenu -i -no-custom -p "keys" -theme everforest >/dev/null || true
