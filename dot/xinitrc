@@ -10,5 +10,5 @@ else
   xrdb <( echo "Xft.dpi: 277" )
   #xrdb ~/.Xresources 
 fi
-feh --bg-scale ~/git/dot/wallpaper/andromeda.jpg
+feh --no-fehbg --bg-fill --randomize ~/git/dot/wallpaper/*.jpg
 

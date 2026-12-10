@@ -32,7 +32,8 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 # Record only the clipboard, not the primary selection (Firefox autofill sets it on each keystroke)
 exec --no-startup-id env CM_SELECTIONS=clipboard clipmenud
 
-exec --no-startup-id feh --bg-scale ~/git/dot/wallpaper/andromeda.jpg
+# Wallpaper: random image from ~/git/dot/wallpaper, changed every 15 minutes
+exec --no-startup-id sh -c 'while :; do feh --no-fehbg --bg-fill --randomize ~/git/dot/wallpaper/*.jpg; sleep 900; done'
 
 # Dark/light mode: apply saved mode and start xsettingsd
 exec --no-startup-id darkmode init
@@ -66,6 +67,9 @@ bindsym $mod+d exec rofi -dpi 0 -no-config -no-lazy-grab -show drun -modi drun -
 
 # toggle dark/light mode
 bindsym $mod+Shift+d exec --no-startup-id darkmode toggle
+
+# next wallpaper
+bindsym $mod+Shift+w exec --no-startup-id feh --no-fehbg --bg-fill --randomize ~/git/dot/wallpaper/*.jpg
 
 # show all key bindings ($mod+?)
 bindsym $mod+Shift+slash exec --no-startup-id i3-keys
