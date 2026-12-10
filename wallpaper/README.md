@@ -18,4 +18,14 @@ https://www.stsci.edu/roman/news-and-events/roman-first-images
 
 The `roman-*` files are 3840x2160 crops of the deep-zoom releases
 (`https://stsci-opo.org/STScI-<id>/manifest.dzi`), trimmed to avoid the
-black mosaic edges.
+black mosaic edges, with a small subject label bottom-right.
+
+## Rebuilding
+
+`scripts/roman-wallpapers.py` holds the image IDs, crops and labels. The
+toolchain (Python, Pillow, DejaVu Sans) is pinned by `flake.lock`:
+
+    nix run .#roman-wallpapers                    # all, into wallpaper/
+    nix run .#roman-wallpapers -- wallpaper orion-nebula   # one image
+
+Output is byte-identical for the same `flake.lock` and source tiles.
